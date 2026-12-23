@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestra casa</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Así imaginamos nuestra casa. Mira las imágenes o recórrela en 3D.">
+<meta property="og:title" content="Nuestra casa"><meta property="og:description" content="Así la imaginamos. Mira las imágenes o recórrela en 3D."><meta property="og:type" content="website"><meta property="og:image" content="https://emmchulin.github.io/nuestra-casa/fotos/portada.jpg">
+<style>
+:root { color-scheme: light; --tinta: #15302d; --suave: #4a625e; --rojo: #b8391f; --cal: #f4f1ea; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 17px/1.5 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; width: 100%; height: auto; }
+.portada img { height: min(68svh, 62.5vw); min-height: 300px; object-fit: cover; object-position: 50% 45%; }
+section, .titulo, footer { padding: clamp(32px, 5vw, 72px) max(5vw, 16px); }
+.titulo { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; padding-block: clamp(24px, 3.4vw, 44px); }
+h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.02; font-weight: 600; margin: 0; letter-spacing: -.015em; }
+h2 { font-size: clamp(27px, 3.4vw, 40px); line-height: 1.08; font-weight: 600; margin: 0 0 clamp(18px, 2.4vw, 32px); text-wrap: balance; }
+p { margin: 8px 0 0; max-width: 58ch; color: var(--suave); }
+.boton { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 10px; background: var(--rojo); color: #fff; font-size: 19px; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #9d2f19; }
+a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 38px) clamp(12px, 1.8vw, 26px); }
+.fotos .ancha { grid-column: 1 / -1; }
+figure { margin: 0; } figure img { border-radius: 6px; }
+figcaption { margin-top: 10px; color: var(--suave); } figcaption b { color: var(--tinta); font-weight: 600; }
+.opciones { background: var(--cal); }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); }
+.tres img { aspect-ratio: 8 / 5; object-fit: cover; }
+.tres a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rojo); font-weight: 600; }
+footer { background: var(--tinta); color: #fff; } footer p { color: #c9d6d2; margin: 0 0 22px; }
+@media (max-width: 760px) { .fotos, .tres { grid-template-columns: minmax(0, 1fr); } .boton { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="portada"><img src="fotos/fachada.jpg" alt="Fachada de una casa blanca de dos pisos con madera, piedra y cochera techada" width="1600" height="992" fetchpriority="high"></div>
+  <div class="titulo"><div><h1>Nuestra casa</h1><p>Así la imaginamos: 210 m² en dos pisos, con 2 recámaras, 2 estudios, 3 baños y medio, terraza y jardín.</p></div><a class="boton" href="casa.html">Recórrela en 3D</a></div>
+</header>
+<main>
+<section><h2>Por fuera</h2><div class="fotos">
+<figure class="ancha"><img src="fotos/jardin.jpg" alt="Fachada trasera con ventanales altos, terraza techada y jardín" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Jardín y terraza.</b> La sala y el comedor se abren hacia atrás.</figcaption></figure>
+<figure><img src="fotos/noche.jpg" alt="La misma fachada de noche con las luces encendidas" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>De noche.</b> La luz sale por la madera y los ventanales.</figcaption></figure>
+<figure><img src="fotos/aerea.jpg" alt="Vista aérea de la casa en su terreno" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Desde arriba.</b> Un auto techado al frente y jardín al fondo.</figcaption></figure>
+</div></section>
+<section><h2>Planta baja</h2><div class="fotos">
+<figure class="ancha"><img src="fotos/sala.jpg" alt="Sala de doble altura con muro de madera, escalera y cocina al fondo" width="1600" height="1088" loading="lazy" decoding="async"><figcaption><b>Sala.</b> Techo a 5.90 m, abierta al comedor y la cocina.</figcaption></figure>
+<figure><img src="fotos/cocina.jpg" alt="Cocina con isla, bancos y comedor" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Cocina y comedor.</b> 28 m², con isla y mesa para seis.</figcaption></figure>
+<figure><img src="fotos/estudio-abajo.jpg" alt="Estudio con escritorio, sillón y ventana a la calle" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Estudio de abajo.</b> 11 m², junto a la entrada.</figcaption></figure>
+</div></section>
+<section class="opciones"><h2>¿Qué ponemos arriba, junto a la sala?</h2><div class="tres">
+<figure><img src="fotos/biblioteca.jpg" alt="Biblioteca en el piso de arriba con cristal hacia la sala" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Biblioteca.</b> Un librero grande, un sofá y un sillón junto al cristal, con vista al jardín.<br><a href="casa.html#a">Verla en 3D</a></figcaption></figure>
+<figure><img src="fotos/gimnasio.jpg" alt="Gimnasio pequeño en el piso de arriba con espejo y cristal" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Gimnasio.</b> Bicicleta, mancuernas, banco y tapete. Cosas ligeras, para que no se oigan abajo.<br><a href="casa.html#b">Verla en 3D</a></figcaption></figure>
+<figure><img src="fotos/mas-altura.jpg" alt="Sala con doble altura más grande y cristal al fondo" width="1600" height="1088" loading="lazy" decoding="async"><figcaption><b>Más altura.</b> Sin cuarto: la parte alta de la sala crece de 14 a 22 m² y entra más luz.<br><a href="casa.html#c">Verla en 3D</a></figcaption></figure>
+</div></section>
+<section><h2>Planta alta</h2><div class="fotos">
+<figure class="ancha"><img src="fotos/principal.jpg" alt="Recámara con cama king, sillón y ventana" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Recámara principal.</b> 21 m², con vestidor, baño y balcón al jardín.</figcaption></figure>
+<figure><img src="fotos/estudio-arriba.jpg" alt="Estudio con escritorio, librero y balcón" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Estudio de arriba.</b> 13 m², con balcón.</figcaption></figure>
+<figure><img src="fotos/recamara-2.jpg" alt="Recámara con cama queen y clóset" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Recámara 2.</b> 17 m², con baño propio.</figcaption></figure>
+<figure><img src="fotos/bano-2.jpg" alt="Baño con mueble de madera, espejo y regadera" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Baño de la recámara 2.</b> Se entra solo desde la recámara.</figcaption></figure>
+<figure><img src="fotos/bano-principal.jpg" alt="Baño amplio con regadera de cristal" width="1600" height="992" loading="lazy" decoding="async"><figcaption><b>Baño principal.</b> 8 m², con doble lavabo.</figcaption></figure>
+</div></section>
+</main>
+<footer><p>La casa todavía no existe. Estas imágenes están hechas en computadora a partir de nuestro modelo en 3D, así que respetan la distribución y las medidas. Los muebles, los cuadros y los acabados son para ambientar y pueden cambiar.</p><a class="boton" href="casa.html">Recórrela en 3D</a></footer>
+</body>
+</html>
