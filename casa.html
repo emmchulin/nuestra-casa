@@ -160,16 +160,19 @@
   <section class="capas"><h2>Mostrar</h2><label><input type="checkbox" data-capa="abiertas" checked> Puertas abiertas</label><label><input type="checkbox" data-capa="vanos"> Claves de puertas y ventanas</label><label><input type="checkbox" data-capa="cotas"> Medidas del terreno</label></section>
   <section><h2>Mis cambios</h2><p class="nota" id="hayCambios" hidden>Tus cambios se guardan solos en este navegador.</p><p class="nota">Para compartir tu acomodo o pasarlo a otro equipo, guárdalo como archivo.</p>
     <div class="t-fila"><button type="button" class="plano" id="bajar">Guardar archivo</button><label class="plano archivo">Abrir archivo<input type="file" id="subir" accept=".json,application/json"></label><button type="button" class="plano" id="todoOriginal">Volver al acomodo original</button></div><p class="nota" id="msjArchivo" role="status"></p></section>
-  <details><summary>Puertas y ventanas</summary><p class="nota">Ancho × alto. P son puertas, V son ventanas.</p><table class="tabla" id="vanos"></table></details>
+  <details><summary>Puertas y ventanas</summary><p class="nota">Ancho × alto del hueco en el muro. El paso libre es 9 cm más angosto por el marco: una puerta de 0.89 deja 0.80 m. P son puertas, V son ventanas.</p><table class="tabla" id="vanos"></table></details>
   <details><summary>Números de la casa</summary><table id="numeros"></table></details>
 
   <details><summary>Qué falta confirmar</summary>
     <p class="nota">Es una idea para platicar, no un proyecto para construir. Las distancias a los linderos, la altura y la cochera techada dependen del reglamento de construcción, que todavía no tenemos.</p>
+    <p class="nota">Los muros se dibujaron de 15 cm por fuera y 12 por dentro. Ya con aplanado quedan de unos 18 y 15, así que cada cuarto puede perder de 3 a 5 cm. A los lados no hay margen: el metro libre se debe medir con el muro ya terminado.</p>
+    <p class="nota">Al frente, lo que más se acerca a la calle arriba es el balcón del estudio 2, a 2.3 m, y el marco blanco de la recámara 2, a 2.9 m. Si el reglamento pide 3 m también para volados, hay que recortarlos.</p>
+    <p class="nota">En la cochera cabe un auto mediano. Uno de más de 5 m, como una pick-up grande, no cabe bien, y tampoco un segundo auto. La rampa sale 1.60 m del terreno hacia la calle.</p>
     <p class="nota">El techo de la cochera queda a 26 cm del lindero del frente. Si piden más distancia, se recorta y queda a 2.31 m.</p>
     <p class="nota">La calle se dibujó 20 cm abajo del lote, como supuesto. Si está más abajo, cambia la rampa de la cochera.</p>
     <p class="nota">El ventanal de la sala recibe sol directo hasta las 10 u 11 de la mañana. Conviene cristal de control solar y persiana enrollable.</p>
     <p class="nota">El cristal entre el piso de arriba y la sala no basta para el ruido, porque también sube por la escalera. Lo que más ayuda es poner puertas sólidas con sello en el estudio 2 y las recámaras. Si el gimnasio molesta, se cierra con un cancel con puerta. El estudio 2 queda sobre la lavadora y pide aislante en ese piso.</p>
-    <p class="nota">El estudio 2 y la recámara principal sobresalen de la planta baja 1.70 m y 60 cm. Debajo de esos muros ya va dibujada una trabe. Con la doble altura grande hace falta otra trabe larga, escondida en el plafón de la cocina, y reforzar el muro sur, que queda sin entrepiso en 6.4 m. Todo lo calcula el ingeniero.</p>
+    <p class="nota">El estudio 2 y la recámara principal sobresalen de la planta baja 1.70 m y 60 cm. Debajo de esos muros ya va dibujada una trabe. Con la doble altura grande hace falta otra trabe larga, escondida en el plafón de la cocina. El muro sur de la sala necesita refuerzo por su altura, sobre todo con la doble altura grande, porque queda sin entrepiso en 6.4 m. Los dos muros que rodean el baño principal caen sobre la losa de la cocina: deben ser ligeros o llevar trabe en el plafón. Todo lo calcula el ingeniero.</p>
     <p class="nota">La escalera de la azotea empieza a 2.40 m del suelo por seguridad. Para subir se le pone un tramo con candado.</p>
     <p class="nota">Las trabes, la columna y los ductos de drenaje son una propuesta. Sus medidas las define el ingeniero estructural. Faltan cisterna, gas, calentador, pendientes de azotea y tratamiento de aguas. El terreno se dibujó plano porque ningún documento trae niveles.</p>
   </details>
@@ -246,7 +249,7 @@ const ACOMODO = [
   ['tapete', 1, 11.55, 2.0, 0, 3.2, 2.2], ['sofa3', 1, 11.6, 3.36, 180, 2.5], ['sillon', 1, 9.5, 1.75, 270], ['mesacentro', 1, 11.6, 1.98, 0], ['mueblev', 1, 11.6, .4, 0, 2.4], ['tv65', 1, 11.6, .235, 0], ['plantagrande', 1, 9.75, .5, 0], ['consola', 1, 7.8, .335, 0],
   ['mesaext', 0, 15.75, 5.95, 0], ['sillaext', 0, 15.3, 5.32, 0], ['sillaext', 0, 16.2, 5.32, 0], ['sillaext', 0, 15.3, 6.58, 180], ['sillaext', 0, 16.2, 6.58, 180], ['sillaext', 0, 16.74, 5.95, 90], ['camastro', 0, 15.7, .95, 90], ['camastro', 0, 15.7, 2.2, 90], ['planta', 0, 16.95, 3.3, 0],
   ['escritorio', 2, .55, 2.8, 180, 1.8, .75], ['oficina', 2, .55, 2.11, 0], ['archivero', 2, 1.72, 2.91, 180], ['librero', 2, 1.85, .32, 0, 1.8], ['sillon', 2, -.2, .62, 0], ['lateral', 2, .5, .45, 0, .4, .4], ['tapete', 2, .4, 1.5, 0, 2.4, 1.5],
-  ['tapete', 2, 8.55, 1.5, 0, 2.2, 1.5, { op: 'a' }], ['librero', 2, 8.51, 3.07, 180, 2.3, .32, { op: 'a' }], ['sofa2', 2, 8.3, .61, 0, 1.65, .88, { op: 'a' }], ['sillon', 2, 9.33, 1.72, 90, .85, .85, { op: 'a' }], ['lamparapie', 2, 9.4, .5, 0, .4, .4, { op: 'a' }], ['mesacentro', 2, 8.2, 1.72, 0, .75, .5, { op: 'a' }],
+  ['tapete', 2, 8.55, 1.5, 0, 2.2, 1.5, { op: 'a' }], ['librero', 2, 8.51, 3.07, 180, 2.3, .32, { op: 'a' }], ['sofa2', 2, 8.3, .61, 0, 1.65, .88, { op: 'a' }], ['sillon', 2, 9.33, 1.72, 90, .85, .85, { op: 'a' }], ['lamparapie', 2, 9.4, .5, 0, .4, .4, { op: 'a' }], ['mesacentro', 2, 8.1, 1.72, 0, .75, .5, { op: 'a' }],
   ['espejopared', 2, 8.6, 3.222, 180, 2.0, .03, { op: 'b' }], ['mat', 2, 8.55, 2.3, 90, .65, 1.8, { op: 'b' }], ['mancuernas', 2, 7.95, .37, 0, 1.1, .42, { op: 'b' }], ['bancopesas', 2, 7.95, 1.45, 90, .4, 1.2, { op: 'b' }], ['bici', 2, 9.1, .78, 0, .55, 1.1, { op: 'b' }],
   ['closet', 2, 1.47, 3.67, 0, 2.6], ['queen', 2, 2.77, 6.0, 90], ['buro', 2, 3.63, 4.95, 90], ['buro', 2, 3.63, 7.05, 90], ['tapete', 2, 2.0, 6.0, 90, 2.4, 1.7],
   ['lavabo', 2, 4.22, 4.98, 270, 1.2], ['wc', 2, 4.32, 6.06, 270], ['blancos', 2, 5.45, 3.85, 90, .9, .36], ['regadera', 2, 4.9, 7.24, 180, 1.48, 1.2],
@@ -408,7 +411,7 @@ function construirModelo(plano) {
     const lleno = (p, q) => { if (q - p < .005) return; B(C, 'muro', p, q, c0, c1, z0, z1); B('k' + n, 'corte', p, q, c0, c1, z1, z1 + .01); muros.push({ n, r: R(p, q, c0, c1), ...(OP && { op: OP }) }); };
     let x = d0; const m = (c0 + c1) / 2, f = .045;
     for (const o of huecos.slice().sort((p, q) => p.a - q.a)) {
-      lleno(x, o.a); x = o.b; const s = o.s || 0, t = o.t || 2.13, w = o.b - o.a - 2 * f, S = z0 + s, T = z0 + t;
+      lleno(x, o.a); x = o.b; const s = o.s || 0, t = o.t || 2.18, w = o.b - o.a - 2 * f, S = z0 + s, T = z0 + t;
       if (s > 0) { B(C, 'muro', o.a, o.b, c0, c1, z0, S); B('k' + n, 'arco', o.a, o.b, m - .02, m + .02, S, S + .004); } B('d' + n, 'muro', o.a, o.b, c0, c1, T, z1);
       vanos.push({ n, eje, c0, c1, s, t, ...o, ...(OP && { op: OP }) }); if (o.tipo === 'vano') continue;
       if (o.tipo === 'ventana' || o.tipo === 'corredera') {
@@ -431,7 +434,7 @@ function construirModelo(plano) {
   caja('c0', 'piso', 0, LG, 0, 8, .02, H.firme);
   muro(1, 'v', 0, .15, 0, 8, [Pt(3.42, 4.58, 1, 'a', { t: 2.4, ext: 1, uso: 'Entrada principal' }), { ...V_(5.4, 7.4, .5, 2.4, 2), extra: PER }]);
   muro(1, 'v', LG - .15, LG, 0, 8, [Co(.45, 3.7, 2.75, 3, 'De la sala al asoleadero'), Co(4.3, 7.55, 2.6, 3, 'Del comedor a la terraza')]);
-  muro(1, 'u', 0, .15, .15, LG - .15, [Pt(.3, 1.2, 1, 'a', { ext: 1, uso: 'Servicio: del pasillo lateral al lavado' }), V_(1.35, 2.35, 1.1, 2.4), V_(6.9, 8.7, .9, 2.4, 2)]);
+  muro(1, 'u', 0, .15, .15, LG - .15, [Pt(.3, 1.2, 1, 'a', { ext: 1, uso: 'Servicio: del pasillo lateral al lavado' }), V_(1.35, 2.35, 1.1, 2.4, 2), V_(6.9, 8.7, .9, 2.4, 2)]);
   muro(1, 'u', 7.85, 8, .15, LG - .15, [V_(1, 2.8, .9, 2.3, 2), V_(4.5, 5.1, 1.7, 2.3), V_(6.8, 8.6, 1.1, 2.1, 2), V_(11, 12.6, .9, 2.4, 2)]);
   muro(1, 'u', 3.24, 3.36, .15, 4.95, [Pt(1.75, 2.7, -1, 'b', { uso: 'Lavado y bodega' }), Pt(3.3, 4.09, 1, 'b', { tipo: 'embutida', uso: 'Medio baño' })]);
   muro(1, 'v', 2.84, 2.96, .15, 3.24); muro(1, 'u', 2.15, 2.25, 2.96, 4.95); muro(1, 'v', 4.83, 4.95, 2.25, 3.24);
@@ -468,7 +471,7 @@ function construirModelo(plano) {
   muro(2, 'v', 0, .15, 3.35, 8, [{ ...V_(5.3, 7.3, .9, 2.4, 2), extra: PER }]);
   muro(2, 'u', 0, .15, FE + .15, VC, [V_(-.5, .7, 1.6, 2.4, 2), { ...V_(3.4, 5.6, .9, 2.4, 2), uso: 'Escalera' }]); enOpcion('ab', () => muro(2, 'u', 0, .15, VC, VU, [V_(7.6, 9.4, 1.75, 2.4, 2)])); enOpcion('c', () => muro(2, 'u', 0, .15, VC, VU, [{ ...V_(7.6, 9.4, 1.75, 2.4, 2, 'fija'), id: 'V11', uso: 'Sala, parte alta' }])); muro(2, 'u', 0, .15, VU, LG, [{ ...V_(10.7, 13.2, 1.2, 2.4, 3, 'mixta'), uso: 'Sala, parte alta' }]);
   muro(2, 'v', LG - .15, LG, .15, 4.01, [{ ...V_(.45, 3.7, 0, 2.5, 3, 'fija'), uso: 'Sala, parte alta' }]); muro(2, 'v', FP - .15, FP, VV - .03, 7.85, [Co(4.5, 7.4, 2.4, 3, 'De la recámara a su balcón')]); muro(2, 'u', VV - .03, 4.01, LG, FP - .15);
-  muro(2, 'u', 7.85, 8, .15, FP, [V_(1.2, 2.4, .9, 2.3, 2), V_(4.5, 5.1, 1.6, 2.3), V_(6.2, 7.0, 1.6, 2.3), V_(11.7, 12.9, 1.0, 2.3, 2)]);
+  muro(2, 'u', 7.85, 8, .15, FP, [V_(1.2, 2.4, .9, 2.3, 2), V_(4.4, 5.2, 1.6, 2.3), V_(6.2, 7.0, 1.6, 2.3), V_(11.7, 12.9, 1.0, 2.3, 2)]);
   muro(2, 'v', 2.84, 2.96, .15, 3.24, [Pt(2.28, 3.18, -1, 'b', { uso: 'Estudio 2' })]);
   muro(2, 'u', 3.24, 3.36, 0, VU, [Pt(2.92, 3.81, 1, 'a', { uso: 'Recámara 2' }), Pt(6.4, 7.35, 1, 'b', { uso: 'Recámara principal' })]);
   muro(2, 'v', VU - .12, VU, 3.36, 3.89); muro(2, 'u', 3.89, 4.01, VU - .12, LG - .15);
@@ -551,7 +554,7 @@ function construirModelo(plano) {
   // Espacios: rectángulos libres entre muros y desde dónde se miran por dentro (m = hacia dónde, en grados desde el fondo)
   const espacios = [
     { id: 'sala', n: 1, nombre: 'Sala', nota: '14.4 m² a doble altura', r: [[8.6, 13.85, .15, 4.3]], ojo: [13.4, 3.45], m: 200, alt: 13, et: [11.6, 1.6] },
-    { id: 'cocina', n: 1, nombre: 'Cocina y comedor', r: [[5.76, 13.85, 4.76, 7.85], [6.2, 13.85, 4.3, 4.76]], ojo: [13.3, 4.5], m: 155, et: [10.3, 6.9] },
+    { id: 'cocina', n: 1, nombre: 'Cocina y comedor', med: '8.09 × 3.55 m en lo más ancho', r: [[5.76, 13.85, 4.76, 7.85], [6.2, 13.85, 4.3, 4.76]], ojo: [13.3, 4.5], m: 155, et: [10.3, 6.9] },
     { id: 'recibidor', n: 1, nombre: 'Recibidor', r: [[6.2, 8.6, .15, 4.3]], ojo: [.7, 4.0], m: 0, et: [7.4, 2.6] },
     { id: 'estudio1', n: 1, nombre: 'Estudio 1', r: [[.15, 3.84, 4.76, 7.85]], ojo: [.5, 5.2], m: 40 },
     { id: 'bano1', n: 1, nombre: 'Baño', r: [[3.96, 5.64, 4.76, 7.85]], ojo: [5.4, 4.95], m: 112 },
@@ -573,7 +576,7 @@ function construirModelo(plano) {
   ];
   for (const e of espacios) {
     e.area = e.r.reduce((s, r) => s + (r[1] - r[0]) * (r[3] - r[2]) - muros.filter(w => w.n === e.n).reduce((k, w) => k + Math.max(0, Math.min(r[1], w.r[1]) - Math.max(r[0], w.r[0])) * Math.max(0, Math.min(r[3], w.r[3]) - Math.max(r[2], w.r[2])), 0), 0); const c = e.et || [(e.r[0][0] + e.r[0][1]) / 2, (e.r[0][2] + e.r[0][3]) / 2], z = e.n === 2 && e.fuera ? ZB : PISO[e.n];
-    e.medidas = (e.r[0][1] - e.r[0][0]).toFixed(2) + ' × ' + (e.r[0][3] - e.r[0][2]).toFixed(2) + ' m';
+    e.medidas = e.med || (e.r[0][1] - e.r[0][0]).toFixed(2) + ' × ' + (e.r[0][3] - e.r[0][2]).toFixed(2) + ' m';
     e.pos = mundo(pc(e.ojo[0], e.ojo[1], z + 1.6)); e.az = az - e.m * Math.PI / 180; e.etiqueta = { clase: 'cuarto', capa: 'r' + (e.n || 1) + (e.op ? '@' + e.op : ''), html: `<b>${e.nombre}</b>${e.area.toFixed(1)} m²`, p: mundo(pc(c[0], c[1], z + 1)) };
   }
 
@@ -593,9 +596,9 @@ function construirModelo(plano) {
     espacios, plantas, muros, vanos, fijos, acomodo, armarMueble, girarM, MAT, LG, centro: mundo(pc(6.5, 4, 0)), punto: (u, v, z) => mundo(pc(u, v, z)), planta: LG * 8,  cochera: 4.95 * 3.35, terraza: 3.4 * (8 - VV), az,
     ejes: { o: mundo(pc(0, 0, 0)), u: mundo(pc(1, 0, 0)).map((x, i) => x - mundo(pc(0, 0, 0))[i]), v: mundo(pc(0, 1, 0)).map((x, i) => x - mundo(pc(0, 0, 0))[i]) },
     escalera: { peralte: pr, huella: .28, ancho: .95, escalones: 18 }, niveles: H,
-    retiros: { fachada: HX - pon(9), balcon: HX - 2.9 - pon(4.35), cochera: HX - 4.95 - pon(4.35), estudio: HX + FE - pon(4.35), fondo: ori(1) - (HX + LG), fondoTerraza: ori(HW + VV) - (HX + 17.4), fondoPrincipal: ori(HW + VV) - (HX + FP), lados: 1 }, alto: H.pretil
+    retiros: { fachada: HX - pon(9), balcon: HX - 2.9 - pon(4.35), cochera: HX - 4.95 - pon(4.35), estudio: HX + FE - pon(4.35), fondo: ori(1) - (HX + LG), fondoTerraza: ori(HW + VV) - (HX + 17.4), fondoPrincipal: ori(HW + VV) - (HX + FP), lados: 1, marco: HX - .6 - pon(HW + 8) }, alto: H.pretil
   };
-  casa.huella = casa.planta + casa.cochera + casa.terraza;
+  casa.huella = casa.planta + casa.cochera + casa.terraza; casa.balcones = espacios.filter(e => /^balcon/.test(e.id)).reduce((s, e) => s + e.area, 0);
   const TODO = { muros, vanos, fijos, espacios };
   casa.elegir = o => {
     casa.opcion = o; for (const k in TODO) casa[k] = TODO[k].filter(x => !x.op || x.op.includes(o));
@@ -754,7 +757,7 @@ function construirModelo(plano) {
 
   // ---------- Etiquetas ----------
   const et = (clase, capa, html, p, z) => ({ clase, capa, html, p: mundo(z3(p, z)) }), le = (...x) => en(...x);
-  const etiquetas = [...espacios.map(e => e.etiqueta), { clase: 'cuarto', capa: 'r2', html: '<b>Doble altura</b>da a la sala', p: mundo(pc(11.9, 2.1, 3.3)) }, ...vanos.filter(o => o.id).map(o => ({ clase: 'vano', capa: 'w' + o.n + (o.op ? '@' + o.op : ''), html: o.id, p: mundo(pc(...o.q((o.a + o.b) / 2, o.tipo === 'puerta' ? (o.abre > 0 ? o.c1 + .35 : o.c0 - .35) : (o.c0 + o.c1) / 2), PISO[o.n] + (o.s ? (o.s + o.t) / 2 : 1.2))) })),
+  const etiquetas = [...espacios.map(e => e.etiqueta), { clase: 'cuarto', capa: 'r1', html: '<b>Entrada</b>9.4 m²', p: mundo(pc(.5, 4.5, 1.15)) }, { clase: 'cuarto', capa: 'r2', html: '<b>Doble altura</b>da a la sala', p: mundo(pc(11.9, 2.1, 3.3)) }, ...vanos.filter(o => o.id).map(o => ({ clase: 'vano', capa: 'w' + o.n + (o.op ? '@' + o.op : ''), html: o.id, p: mundo(pc(...o.q((o.a + o.b) / 2, o.tipo === 'puerta' ? (o.abre > 0 ? o.c1 + .35 : o.c0 - .35) : (o.c0 + o.c1) / 2), PISO[o.n] + (o.s ? (o.s + o.t) / 2 : 1.2))) })),
     et('yo', 'lejos', 'Nuestra casa', cl, 86), et('yo', 'medio', 'Nuestra casa', le(50, -2), 12),
     et('centro', 'noUtil', '', le(19.5, 5), .1),
     et('centro', 'util', `<b>${ANCHO.toFixed(2)} × ${(a1 - a0).toFixed(2)} m</b>${(ANCHO * (a1 - a0)).toFixed(0)} m² aprovechables`, le(18.5, 5), .1),
@@ -1104,8 +1107,8 @@ const revisarMuebles = (casa, items) => {
   const reloj = () => { const m = Math.round(hora * 60), h = Math.floor(m / 60); $('#horaTxt').textContent = `${(h + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'a. m.' : 'p. m.'}`; ponerSol(); pedir(); };
   $('#hora').addEventListener('input', e => { hora = +e.target.value; reloj(); }); $$('[data-dia]').forEach(b => b.addEventListener('click', () => { dia = +b.dataset.dia; presionar('[data-dia]', 'dia', b.dataset.dia); reloj(); })); reloj();
   const K = M.casa, f1 = x => x.toFixed(1); function numeros() { $('#m2').textContent = Math.round(K.construida);
-  $('#numeros').innerHTML = [['Planta baja', '', f1(K.planta) + ' m²'], ['Planta alta', 'Sin contar la doble altura ni la escalera', f1(K.alta) + ' m²'], ['Construcción', 'Suma de las dos plantas, sin cochera ni terraza', f1(K.construida) + ' m²'], ['Cochera techada', '1 auto', f1(K.cochera) + ' m²'], ['Terraza techada', '', f1(K.terraza) + ' m²'], ['Altura de la sala', 'De piso a techo', '5.90 m'], ['Altura en planta baja', 'En cocina y comedor, 2.65 m', '2.90 m'], ['Altura en planta alta', '', '2.75 m'], ['Altura total', 'Hasta el pretil. El tinaco llega a 7.63 m', K.alto.toFixed(2) + ' m'],
-    ['A los lados', 'Hasta el lindero con los vecinos. Junto a la barda quedan 0.87 m de paso', K.retiros.lados.toFixed(2) + ' m'], ['Al frente', 'De la fachada a la calle, en lo más angosto', f1(K.retiros.fachada) + ' m'], ['Al frente, estudio 2', 'Piso de arriba', f1(K.retiros.estudio) + ' m'], ['Al frente, cochera', 'Del techo de la cochera a la calle', f1(K.retiros.cochera) + ' m'], ['Al fondo', 'Jardín detrás de la sala, en lo más angosto', f1(K.retiros.fondo) + ' m'], ['Al fondo, terraza', 'Del techo de la terraza al lindero', f1(K.retiros.fondoTerraza) + ' m'], ['Al fondo, recámara principal', 'Piso de arriba', f1(K.retiros.fondoPrincipal) + ' m']].map(([a, b, c]) => `<tr><td>${a}${b ? ` <small>${b}</small>` : ''}</td><td>${c}</td></tr>`).join(''); }
+  $('#numeros').innerHTML = [['Planta baja', '', f1(K.planta) + ' m²'], ['Planta alta', 'Sin contar la doble altura ni el hueco de la escalera', f1(K.alta) + ' m²'], ['Construcción', 'Suma de las dos plantas, sin cochera ni terraza', f1(K.construida) + ' m²'], ['Todo lo techado', 'Las dos plantas más cochera, terraza y balcones', f1(K.construida + K.cochera + K.terraza + K.balcones) + ' m²'], ['Terreno ocupado', 'Casa, cochera y terraza. Con aleros y volados sube a 59 %', Math.round(K.huella / 264 * 100) + ' %'], ['Cochera techada', 'Un auto mediano; el dibujado mide 4.50 m', f1(K.cochera) + ' m²'], ['Terraza techada', '', f1(K.terraza) + ' m²'], ['Altura de la sala', 'De piso a techo', '5.90 m'], ['Altura en planta baja', 'En cocina y comedor, 2.65 m. En el baño, 2.50 m', '2.90 m'], ['Altura en planta alta', '', '2.75 m'], ['Altura total', 'Del terreno al pretil. Desde la calle serían 6.90 m. El tinaco llega a 7.63 m', K.alto.toFixed(2) + ' m'],
+    ['A los lados', 'Del muro al lindero con los vecinos. Junto a la barda quedan 0.87 m de paso. Las cejas del lado sur llegan a 0.50 m y la escalera de la azotea a 0.82 m', K.retiros.lados.toFixed(2) + ' m'], ['Al frente, planta baja', 'De la fachada a la calle, en lo más angosto', f1(K.retiros.fachada) + ' m'], ['Al frente, recámara 2', 'Del marco blanco a la calle', f1(K.retiros.marco) + ' m'], ['Al frente, estudio 2', 'Del muro a la calle. Su balcón queda a ' + f1(K.retiros.balcon) + ' m', f1(K.retiros.estudio) + ' m'], ['Al frente, cochera', 'Del techo de la cochera a la calle', f1(K.retiros.cochera) + ' m'], ['Al fondo', 'Jardín detrás de la sala, en lo más angosto', f1(K.retiros.fondo) + ' m'], ['Al fondo, terraza', 'Del techo de la terraza al lindero', f1(K.retiros.fondoTerraza) + ' m'], ['Al fondo, recámara principal', 'Piso de arriba', f1(K.retiros.fondoPrincipal) + ' m']].map(([a, b, c]) => `<tr><td>${a}${b ? ` <small>${b}</small>` : ''}</td><td>${c}</td></tr>`).join(''); }
   alElegir();
   { const v = { '#vecinos': 'vecinos', '#mapa': 'dev' }[location.hash]; if (v) $('[data-vista="' + v + '"]').click(); } if (/^#[abc]$/.test(location.hash)) ponerOpcion(location.hash[1]); // enlace directo a una opción
 
